@@ -36,4 +36,18 @@ visualize_digit(9)
 np.random.seed(42)
 input_size=784
 hidden_size=128
-output_size=10
+output_size=1
+W1=np.random.randn(input_size,hidden_size)*0.01
+b1=np.zeros((1,hidden_size))
+W2=np.random.randn(hidden_size,output_size)*0.01
+b2=np.zeros((1,output_size))
+#Activation function
+def sigmoid(x):
+    return 1/(1+np.exp(-x))
+def sigmoid_derivative(x):
+    s=sigmoid(x)
+    return s*(1-s)
+def binary_cross_entropy(y_true,y_pred):
+    m=y_true.shape[0]
+    y_pred=np.clip(y_pred,1e-7,1-1e-7)
+    return -np.mean(y_true*np.log(y_pred)+(1-y_true)*np.log(1-y_pred))
