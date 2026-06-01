@@ -1,0 +1,10 @@
+# Ignore the entire data folder
+fetch_mldata/
+
+# Ignore loose MNIST dataset files in the root directory
+*.idx3-ubyte
+*.idx1-ubyte
+
+# Ignore python cache files
+__pycache__/
+.ipynb_checkpoints/
